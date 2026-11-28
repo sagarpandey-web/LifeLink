@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102A43">
+<title>LifeLink</title>
+
+<style>
+:root {
+ --navy:#102A43;
+ --teal:#147D83;
+ --bg:#F3F7FA;
+ --white:#FFFFFF;
+ --text:#243B53;
+ --muted:#627D98;
+ --border:#E2EAF0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:480px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:85px}
+header{background:var(--navy);color:white;padding:23px 20px;border-radius:0 0 23px 23px}
+.brand{font-size:27px;font-weight:800}
+.brand span{color:#5DD4C5}
+.tagline{font-size:12px;color:#D9EAF7;margin-top:5px}
+main{padding:20px 17px}
+.page{display:none}
+.page.active{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;color:var(--teal);font-weight:bold;letter-spacing:1.5px;margin-bottom:9px}
+h1{font-size:29px;color:var(--navy);line-height:1.2}
+h2{font-size:19px;color:var(--navy)}
+p{line-height:1.6}
+.muted{font-size:13px;color:var(--muted)}
+.hero{padding:5px 2px 20px}
+.hero p{font-size:14px;color:var(--muted);margin-top:10px}
+.banner{background:linear-gradient(135deg,#102A43,#176C79);padding:22px;border-radius:20px;color:white;margin-bottom:24px}
+.banner h2{color:white;font-size:21px}
+.banner p{font-size:12px;color:#D9EAF7;margin:9px 0 16px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;border:1px solid var(--border);border-radius:17px;padding:16px;box-shadow:0 5px 20px #102A4310}
+.action{border:1px solid var(--border);background:white;border-radius:16px;text-align:left;padding:15px;min-height:145px}
+.action-icon{width:43px;height:43px;background:#E5F5F2;border-radius:13px;display:grid;place-items:center;font-size:22px;margin-bottom:13px}
+.action h3{font-size:14px;color:var(--navy);margin-bottom:7px}
+.action p{font-size:11px;color:var(--muted)}
+.btn{border:0;border-radius:11px;padding:13px 16px;font-weight:bold;display:inline-block}
+.primary{background:var(--teal);color:white}
+.light{background:white;color:var(--navy)}
+.full{width:100%}
+.outline{background:white;color:var(--teal);border:1px solid var(--teal)}
+.form-card{background:white;padding:18px;border-radius:17px;border:1px solid var(--border)}
+.field{margin-bottom:15px}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px;color:var(--navy)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#FAFCFD;outline:none}
+textarea{min-height:85px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--teal)}
+.notice{padding:13px;background:#FFF7E8;color:#76541B;border:1px solid #F2D9A8;border-radius:12px;font-size:12px;line-height:1.6;margin:15px 0}
+.hospital{background:white;border:1px solid var(--border);padding:15px;border-radius:15px;margin:12px 0}
+.hospital h3{font-size:14px;color:var(--navy);margin-bottom:5px}
+.hospital p{font-size:12px;color:var(--muted)}
+.tag{display:inline-block;background:#FFF2D8;color:#8B5D13;font-size:10px;padding:5px 7px;border-radius:6px;margin-top:8px}
+.faq{background:white;padding:15px;border-radius:13px;margin:10px 0}
+summary{font-size:13px;font-weight:bold;color:var(--navy);cursor:pointer}
+.faq p{font-size:12px;color:var(--muted);margin-top:10px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:white;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.nav{border:0;background:none;color:#8295A6;font-size:10px;font-weight:bold}
+.nav span{display:block;font-size:21px;margin-bottom:4px}
+.nav.active{color:var(--teal)}
+.small{font-size:11px;color:var(--muted);line-height:1.6}
+.toast{display:none;position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 18px;border-radius:10px;font-size:12px;z-index:10}
+.footer{text-align:center;padding:20px;font-size:10px;color:var(--muted)}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+ <div class="brand">♥ Life<span>Link</span></div>
+ <div class="tagline">Connecting lives, spreading hope.</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="eyebrow">A GIFT OF LIFE</div>
+  <h1>Every Life<br>Matters. ❤️</h1>
+  <p>Together, we can spread awareness and support people affected by organ failure.</p>
+ </div>
+
+ <div class="banner">
+  <h2>One decision can inspire hope.</h2>
+  <p>Learn about organ donation and discover official ways to participate.</p>
+  <button class="btn light" onclick="showPage('awareness')">Explore Awareness →</button>
+ </div>
+
+ <div class="section-head"><h2>How can we help?</h2></div>
+ <div class="actions">
+  <button class="action" onclick="showPage('donor')">
+   <div class="action-icon">♥</div>
+   <h3>Become a Donor</h3>
+   <p>Learn about donation and official pledge registration.</p>
+  </button>
+  <button class="action" onclick="showPage('recipient')">
+   <div class="action-icon">✚</div>
+   <h3>Need Support?</h3>
+   <p>Find transplant guidance and hospital information.</p>
+  </button>
+ </div>
+
+ <div class="section-head"><h2>Explore LifeLink</h2></div>
+ <div class="card" onclick="showPage('hospitals')" style="cursor:pointer">
+  <h3>🏥 Hospital Directory</h3>
+  <p class="muted">Explore the hospital information section.</p>
+ </div>
+ <div class="card" onclick="showPage('awareness')" style="cursor:pointer;margin-top:12px">
+  <h3>📖 Learn About Organ Donation</h3>
+  <p class="muted">Read educational information and frequently asked questions.</p>
+ </div>
+</section>
+
+<!-- DONOR -->
+<section id="donor" class="page">
+ <div class="eyebrow">DONATION AWARENESS</div>
+ <h1>Become a Donor ❤️</h1>
+ <p class="muted" style="margin:10px 0 18px">Explore official organ donation pledge information.</p>
+
+ <div class="notice">
+  This educational project does not register donors or determine medical eligibility. Actual pledges must be completed through official channels.
+ </div>
+
+ <div class="form-card">
+  <h2 style="margin-bottom:16px">Demo Interest Form</h2>
+  <div class="field">
+   <label>Your Name</label>
+   <input id="donorName" placeholder="Enter demonstration name">
+  </div>
+  <div class="field">
+   <label>Donation Interest</label>
+   <select id="donorType">
+    <option>Learn about organ donation</option>
+    <option>Learn about tissue donation</option>
+    <option>Explore official donor pledge</option>
+   </select>
+  </div>
+  <button class="btn primary full" onclick="demoSubmit('donor')">Submit Demo Interest</button>
+  <p class="form-note">Demo only. Information is not sent to a hospital or government registry.</p>
+ </div>
+
+ <div class="card" style="margin-top:15px">
+  <h3>Official donation information</h3>
+  <p class="muted" style="margin:8px 0 13px">Visit the National Organ and Tissue Transplant Organisation website.</p>
+  <button class="btn outline full" onclick="openOfficial()">Visit NOTTO Website ↗</button>
+ </div>
+</section>
+
+<!-- RECIPIENT -->
+<section id="recipient" class="page">
+ <div class="eyebrow">TRANSPLANT SUPPORT</div>
+ <h1>Need Assistance?</h1>
+ <p class="muted" style="margin:10px 0 18px">Find information about authorized transplant hospitals.</p>
+
+ <div class="notice">
+  LifeLink cannot match donors and recipients. Medical evaluation, compatibility assessment and official waiting-list registration must be managed by authorized transplant professionals.
+ </div>
+
+ <div class="form-card">
+  <h2 style="margin-bottom:16px">Demo Assistance Form</h2>
+  <div class="field">
+   <label>Demo Name</label>
+   <input id="recipientName" placeholder="Enter demonstration name">
+  </div>
+  <div class="field">
+   <label>Organ Information (Demo)</label>
+   <select id="organ">
+    <option>General transplant guidance</option>
+    <option>Kidney transplant information</option>
+    <option>Liver transplant information</option>
+    <option>Heart transplant information</option>
+    <option>Other information</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>City</label>
+   <input id="city" placeholder="Enter a demonstration city">
+  </div>
+  <button class="btn primary full" onclick="demoSubmit('recipient')">Submit Demo Request</button>
+  <p class="form-note">Use fictional information only. This form does not submit a medical request or create a transplant registration.</p>
+ </div>
+</section>
+
+<!-- HOSPITALS -->
+<section id="hospitals" class="page">
+ <div class="eyebrow">HOSPITAL INFORMATION</div>
+ <h1>Hospital Directory</h1>
+ <p class="muted" style="margin:10px 0 18px">Find official information about transplant services.</p>
+
+ <div class="notice">
+  The following are demonstration entries, not verified hospital listings. Confirm authorization, services and contact details directly with the hospital or NOTTO.
+ </div>
+
+ <div class="hospital">
+  <h3>🏥 Hospital Directory Entry 01</h3>
+  <p>Demonstration hospital entry</p>
+  <span class="tag">DEMO — NOT VERIFIED</span>
+ </div>
+ <div class="hospital">
+  <h3>🏥 Hospital Directory Entry 02</h3>
+  <p>Demonstration transplant centre entry</p>
+  <span class="tag">DEMO — NOT VERIFIED</span>
+ </div>
+ <div class="hospital">
+  <h3>🏥 Hospital Directory Entry 03</h3>
+  <p>Demonstration medical centre entry</p>
+  <span class="tag">DEMO — NOT VERIFIED</span>
+ </div>
+
+ <div class="card" style="margin-top:15px">
+  <h3>Official information</h3>
+  <p class="muted" style="margin:8px 0">Consult NOTTO for official transplant-related information.</p>
+  <button class="btn primary full" onclick="openOfficial()">Visit NOTTO ↗</button>
+ </div>
+</section>
+
+<!-- AWARENESS -->
+<section id="awareness" class="page">
+ <div class="eyebrow">EDUCATION & AWARENESS</div>
+ <h1>Learn. Share. Inspire.</h1>
+ <p class="muted" style="margin:10px 0 20px">Understand the importance of organ donation.</p>
+
+ <div class="card">
+  <h3>❤️ What is organ donation?</h3>
+  <p class="muted" style="margin-top:8px">Organ donation is the process through which organs are donated for transplantation under applicable medical and legal procedures.</p>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h3>🤝 Why is awareness important?</h3>
+  <p class="muted" style="margin-top:8px">Awareness helps people understand donation, discuss their wishes with family and learn about official donation procedures.</p>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h3>🏥 Who handles transplantation?</h3>
+  <p class="muted" style="margin-top:8px">Authorized transplant hospitals and relevant authorities handle medical evaluation, allocation and transplantation according to applicable rules.</p>
+ </div>
+
+ <div class="section-head"><h2>Frequently Asked Questions</h2></div>
+
+ <details class="faq">
+  <summary>Can anyone become an organ donor?</summary>
+  <p>Donation eligibility depends on medical circumstances and applicable laws. Consult authorized medical professionals.</p>
+ </details>
+ <details class="faq">
+  <summary>Can LifeLink match donors and recipients?</summary>
+  <p>No. LifeLink is an educational demonstration app. It does not perform donor-recipient matching.</p>
+ </details>
+ <details class="faq">
+  <summary>Where can I register my donation pledge?</summary>
+  <p>Visit the official NOTTO website for current donation pledge information.</p>
+ </details>
+ <details class="faq">
+  <summary>Can organs be bought or sold?</summary>
+  <p>No. Commercial dealings in human organs are prohibited under Indian organ transplantation law.</p>
+ </details>
+
+ <div class="card" style="margin-top:15px">
+  <h3>Official resource — NOTTO</h3>
+  <p class="muted" style="margin:8px 0">National Organ and Tissue Transplant Organisation, India.</p>
+  <button class="btn primary full" onclick="openOfficial()">Open Official Website ↗</button>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+ <div class="eyebrow">ABOUT THE PROJECT</div>
+ <h1>About LifeLink</h1>
+ <p class="muted" style="margin:10px 0 20px">Connecting lives, spreading hope.</p>
+ <div class="card">
+  <h2>Our Mission</h2>
+  <p class="muted" style="margin-top:10px">LifeLink is an educational project designed to spread awareness about organ donation and help users discover official transplant information.</p>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h3>Project Information</h3>
+  <p class="muted" style="margin-top:9px">Application: LifeLink</p>
+  <p class="muted">Version: 1.0</p>
+  <p class="muted">Platform: Android WebView prototype</p>
+  <p class="muted">Purpose: Educational demonstration</p>
+ </div>
+ <div class="notice">
+  This application is not a medical service, hospital registry or government platform. It does not collect real patient records or arrange organ donation.
+ </div>
+</section>
+
+<div class="footer">
+ LifeLink © 2026 · Educational Project Prototype<br>
+ Always consult authorized transplant professionals.
+</div>
+
+</main>
+
+<nav class="bottom">
+ <button class="nav active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+ <button class="nav" data-page="donor" onclick="showPage('donor')"><span>♥</span>Donor</button>
+ <button class="nav" data-page="recipient" onclick="showPage('recipient')"><span>✚</span>Support</button>
+ <button class="nav" data-page="profile" onclick="showPage('profile')"><span>☰</span>More</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+function showPage(page) {
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ const target=document.getElementById(page);
+ if(target) target.classList.add('active');
+ const nav=document.querySelector('[data-page="'+page+'"]');
+ if(nav) nav.classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function notify(message) {
+ const toast=document.getElementById('toast');
+ toast.textContent=message;
+ toast.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>toast.style.display='none',2800);
+}
+
+function demoSubmit(type) {
+ const name=document.getElementById(type==='donor'?'donorName':'recipientName').value.trim();
+ if(!name) {
+  notify('Please enter a demonstration name.');
+  return;
+ }
+ notify('Demo submitted successfully. No data was transmitted.');
+}
+
+function openOfficial() {
+ window.open('https://notto.mohfw.gov.in/','_blank','noopener');
+}
+</script>
+</body>
+</html>
+
