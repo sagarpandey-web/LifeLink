@@ -344,6 +344,15 @@ function openOfficial() {
  window.open('https://notto.mohfw.gov.in/','_blank','noopener');
 }
 </script>
+ <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .then(() => console.log("LifeLink is ready"))
+        .catch(error => console.error("Service Worker error:", error));
+    });
+  }
+</script>
 </body>
 </html>
 
